@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "guardrails": [
+    {
+      "id": "GR-003",
+      "title": "Strict architectural layer boundaries (Controller -> Service -> Adapter)",
+      "severity": "high",
+      "enforcement": "block"
+    },
+    {
+      "id": "GR-004",
+      "title": "Zero secret, credential, or sensitive payload logging",
+      "severity": "critical",
+      "enforcement": "block"
+    },
+    {
+      "id": "GR-006",
+      "title": "Targeted tests required and executed for behaviour changes",
+      "severity": "high",
+      "enforcement": "block"
+    },
+    {
+      "id": "GR-014",
+      "title": "Verification evidence must post-date the last working-tree mutation",
+      "severity": "high",
+      "enforcement": "block"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "gates": {
+    "deterministic": [
+      {
+        "id": "CG-DET-LAYER-001",
+        "check": "Entrypoint controllers delegate orchestration to service layer without direct persistence calls",
+        "linkedGuardrailIds": ["GR-003"]
+      },
+      {
+        "id": "CG-DET-SEC-001",
+        "check": "No plaintext secrets, tokens, or PII emitted in code, logs, or agent telemetry",
+        "linkedGuardrailIds": ["GR-004"]
+      },
+      {
+        "id": "CG-DET-TEST-001",
+        "check": "Targeted tests added or updated and executed for production behaviour changes",
+        "linkedGuardrailIds": ["GR-006"]
+      },
+      {
+        "id": "CG-DET-VERIFY-FRESH-001",
+        "check": "Verification evidence post-dates the last working-tree mutation",
+        "linkedGuardrailIds": ["GR-014"]
+      }
+    ],
+    "human": [
+      {
+        "id": "CG-HUM-BUILD-001",
+        "check": "Non-trivial file edits require a ## PRE-BUILD REVIEW CHECKPOINT and human approval before editing"
+      },
+      {
+        "id": "CG-HUM-CONTRACT-001",
+        "check": "Public API or OpenAPI schema changes require explicit human approval"
+      },
+      {
+        "id": "CG-HUM-VCS-001",
+        "check": "Destructive version-control operations require explicit human approval"
+      }
+    ]
+  }
+}

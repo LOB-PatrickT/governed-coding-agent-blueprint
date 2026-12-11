@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "rules": [
+    {
+      "ID": "SVC-R-0001",
+      "Origin": "OBSERVED",
+      "Type": "GOOD",
+      "Rule": "REST controllers must delegate business orchestration to a constructor-injected service component rather than embedding domain logic in the transport layer.",
+      "Evidence": {
+        "path": ".github/examples/order-service/src/main/java/com/example/orders/api/OrderController.java",
+        "lines": "10-16",
+        "snippet": "public OrderController(OrderService orderService) {"
+      },
+      "Index": {
+        "topic": "layering",
+        "appliesTo": ["entrypoint", "domain"]
+      },
+      "lastEvidenceValidated": "2026-12-11"
+    }
+  ]
+}

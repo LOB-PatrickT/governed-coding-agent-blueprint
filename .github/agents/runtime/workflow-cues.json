@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "matchingSemantics": {
+    "caseSensitive": false,
+    "matchType": "ordered-token-subsequence",
+    "precedence": "contiguous-first-then-longest-matching-cue-wins",
+    "noMatchBehavior": "Fall back to primary agent routing table and state that routing was inferred."
+  },
+  "cues": [
+    {
+      "workflow": "code-generation",
+      "matchAny": ["implement", "create", "build", "add", "refactor"],
+      "preferredAlias": "implement"
+    },
+    {
+      "workflow": "code-review",
+      "matchAny": ["review", "audit", "critique", "find issues"],
+      "preferredAlias": "review"
+    },
+    {
+      "workflow": "testing",
+      "matchAny": ["unit test", "test", "spec", "coverage"],
+      "preferredAlias": "cover"
+    }
+  ]
+}

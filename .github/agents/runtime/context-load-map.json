@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "root": ".github/agents",
+  "always": [
+    ".github/agents/backend-service.agent.md"
+  ],
+  "loadingSemantics": {
+    "combination": "additive",
+    "leannessBudget": {
+      "approxTokenWarn": 15000,
+      "minFilesPerWorkflow": 1
+    }
+  },
+  "triggers": [
+    {
+      "id": "trigger-build-intent",
+      "matchAny": ["implement", "create", "build", "add", "refactor"],
+      "load": [
+        ".github/agents/arch-conventions/rules.json",
+        ".github/agents/policy/governance-gates.json"
+      ]
+    },
+    {
+      "id": "trigger-review-intent",
+      "matchAny": ["review", "audit", "critique", "find issues"],
+      "load": [
+        ".github/agents/arch-conventions/rules.json",
+        ".github/agents/policy/guardrails.json"
+      ]
+    },
+    {
+      "id": "trigger-testing-intent",
+      "matchAny": ["unit test", "test", "spec", "coverage"],
+      "load": [
+        ".github/agents/arch-conventions/rules.json"
+      ]
+    }
+  ]
+}

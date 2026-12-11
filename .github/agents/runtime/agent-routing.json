@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "root": ".github/agents",
+  "workflows": {
+    "code-generation": {
+      "owner": "backend-service-build",
+      "gates": ["CG-HUM-BUILD-001", "CG-DET-LAYER-001", "CG-DET-TEST-001"]
+    },
+    "code-review": {
+      "owner": "primary-agent",
+      "gates": ["CG-DET-LAYER-001", "CG-DET-SEC-001"]
+    },
+    "testing": {
+      "owner": "backend-service-build",
+      "gates": ["CG-DET-TEST-001", "CG-DET-VERIFY-FRESH-001"]
+    }
+  }
+}
