@@ -1,0 +1,27 @@
+name: Validate Agent Pack
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-control-plane:
+    name: Self-Validation & Context-Starvation Guard
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Agent Pack Self-Validator
+        id: validator
+        shell: pwsh
+        run: |
+          $output = & .github/agents/scripts/pack/validate-agent-pack.ps1 | Tee-Object -Variable rawOut
+          $sentinel = ($rawOut | Where-Object { $_ -match '^RESULT:\s*(PASS|FAIL|UNKNOWN)$' })
+          if ($sentinel -ne 'RESULT: PASS') {
+            Write-Error "Agent pack validation did not emit 'RESULT: PASS'. Actual sentinel: '$sentinel'"
+            exit 1
+          }
