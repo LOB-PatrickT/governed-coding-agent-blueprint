@@ -53,7 +53,7 @@ The following figures refer to broader deployments reported by the author, not f
 
 ### Core Technical Focus
 
-- **Backend & Distributed Systems:** Java 21, Spring Boot 3.x, Spring Security (OAuth2/OIDC), REST / OpenAPI contract-first design, Oracle, SQL, and jOOQ
+- **Backend & Distributed Systems:** Java 21, Spring Boot, Spring Security (OAuth2/OIDC), REST / OpenAPI contract-first design, Oracle, SQL, and jOOQ
 - **Agentic AI Governance:** Orchestrator-skill routing, context engineering, sentinel gates, human-in-the-loop checkpoints, and behavioral evaluation
 - **Quality, Observability & Delivery:** JUnit 5, Mockito, ArchUnit, SonarQube, Kubernetes, Helm, distributed tracing, and CI/CD
 
